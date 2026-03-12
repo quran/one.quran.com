@@ -37,6 +37,15 @@ gem 'devise_token_auth'
 # Facebook
 gem 'omniauth-facebook'
 
+# Security: CORS - restrict cross-origin requests to allowed domains
+gem 'rack-cors', require: 'rack/cors'
+
+# Security: Rate limiting and throttling
+gem 'rack-attack'
+
+# Security: Audit Gemfile for known vulnerabilities
+gem 'bundler-audit', require: false
+
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug', platform: :mri

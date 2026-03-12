@@ -1,0 +1,42 @@
+# Ignore version control
+.git
+.gitignore
+
+# Ignore environment files with secrets
+.env
+.env.*
+!.env.development.example
+
+# Ignore secrets
+config/secrets.yml
+config/database.yml
+
+# Ignore CI/CD and tooling
+.github/
+.pre-commit-config.yaml
+.rubocop.yml
+.rspec
+
+# Ignore test and development files
+spec/
+test/
+tmp/
+log/
+
+# Ignore documentation
+*.md
+LICENSE
+
+# Ignore IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore Docker files (avoid recursive builds)
+Dockerfile
+docker-compose*.yml

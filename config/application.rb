@@ -14,5 +14,8 @@ module OneQuran
 
     config.generators.assets = false
     config.generators.helper = false
+
+    # SECURITY: Enable Rack::Attack for rate limiting and throttling.
+    config.middleware.use Rack::Attack
   end
 end
