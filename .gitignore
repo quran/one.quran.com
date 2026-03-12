@@ -15,3 +15,21 @@
 
 # Ignore Byebug command history file.
 .byebug_history
+
+# Ignore environment variable files (may contain secrets).
+# Use .env.development.example as a template.
+.env
+.env.*
+!.env.development.example
+
+# Ignore secrets files (may contain secret_key_base and other credentials).
+# Use config/secrets.yml.example as a template.
+config/secrets.yml
+config/database.yml
+
+# Ignore IDE / editor files.
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

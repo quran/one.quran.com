@@ -33,13 +33,14 @@ RUN bundle install
 
 # setup the app
 RUN mkdir /home/app/quran
+# NOTE: .dockerignore now excludes .env*, config/secrets.yml, .git, spec/, etc.
 ADD . /home/app/quran/
 
 WORKDIR /home/app/quran
-RUN chown -R app log
-RUN chown -R app public
-RUN chown app Gemfile
-RUN chown app Gemfile.lock
+
+# SECURITY: Set ownership and drop privileges where possible.
+# The app directory should be owned by the 'app' user, not root.
+RUN chown -R app:app /home/app/quran
 RUN mkdir -p /var/log/nginx/one.quran.com
 
 # cleanup apt

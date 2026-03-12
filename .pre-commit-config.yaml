@@ -1,0 +1,20 @@
+# Pre-commit hooks for security and code quality.
+# Install with: pip install pre-commit && pre-commit install
+#
+# This runs detect-secrets to prevent accidentally committing credentials,
+# API keys, or other sensitive data to the repository.
+repos:
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+        args: ['--baseline', '.secrets.baseline']
+        exclude: '\.env\.development\.example$|config/secrets\.yml\.example$'
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ['--maxkb=500']
+      - id: detect-private-key
